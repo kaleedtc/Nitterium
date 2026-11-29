@@ -1,1 +1,1 @@
-An Android app for Nitter and Teapot with local subscriptions and no Twitter/X account required.
+Client for Nitter & Teapot with local subscriptions, no Twitter/X account needed.
