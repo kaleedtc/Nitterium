@@ -24,17 +24,17 @@ class WhatsNewScreenTest {
         var hideFutureUpdates: Boolean? = null
         compose.setContent {
             NitteriumTheme {
-                WhatsNewScreen("2.0.0", onContinue = { hideFutureUpdates = it }, onDonate = {})
+                WhatsNewScreen("2.0.1", onContinue = { hideFutureUpdates = it }, onDonate = {})
             }
         }
         compose.onNodeWithText("What’s new").assertIsDisplayed()
-        compose.onNodeWithText("Version 2.0.0").assertIsDisplayed()
-        listOf("Nitter and Teapot", "Find and sort subscriptions", "Backups and imports", "Keep your place", "Privacy and security")
-            .forEach { title -> compose.onNodeWithText(title).performScrollTo().assertIsDisplayed() }
-        compose.onNodeWithText(
-            "Links, image requests and imports have stricter checks. Existing choices are kept. " +
-                "New installs start with direct-X blocking and media proxying off; you can change both in Settings."
-        ).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Version 2.0.1").assertIsDisplayed()
+        listOf(
+            "Search confirmation",
+            "When nitter.cf asks you to confirm a search, the Turnstile checkbox and Continue button can now appear.",
+            "Built-in instances",
+            "Choose nohup.cz or nitter.click in Settings or when switching instances in the app."
+        ).forEach { text -> compose.onNodeWithText(text).performScrollTo().assertIsDisplayed() }
         compose.onNodeWithText("Continue").performClick()
         compose.runOnIdle { assertEquals(false, hideFutureUpdates) }
     }

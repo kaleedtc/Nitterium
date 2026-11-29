@@ -18,10 +18,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bookmarks
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -55,10 +53,8 @@ private data class ReleaseHighlight(
 
 // Update these highlights and their strings when preparing each release.
 private val releaseHighlights = listOf(
-    ReleaseHighlight(R.string.whats_new_instances_title, R.string.whats_new_instances_summary, Icons.Default.Public),
-    ReleaseHighlight(R.string.whats_new_subscriptions_title, R.string.whats_new_subscriptions_summary, Icons.Default.Bookmarks),
-    ReleaseHighlight(R.string.whats_new_backups_title, R.string.whats_new_backups_summary, Icons.Default.CloudDone),
-    ReleaseHighlight(R.string.whats_new_browsing_title, R.string.whats_new_browsing_summary, Icons.Default.Explore)
+    ReleaseHighlight(R.string.whats_new_search_title, R.string.whats_new_search_summary, Icons.Default.Search),
+    ReleaseHighlight(R.string.whats_new_instances_title, R.string.whats_new_instances_summary, Icons.Default.Public)
 )
 
 @Composable
