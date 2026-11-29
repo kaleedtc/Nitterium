@@ -1,0 +1,4 @@
+- Fixed missing Turnstile and Continue controls on the nitter.cf search confirmation page.
+- Added nohup.cz and nitter.click to the built-in instance list.
+- Removed nitter.kareem.one and nitter.pp.ua from the built-in instance list.
+- Updated Compose, other app dependencies, and Android build tooling.
