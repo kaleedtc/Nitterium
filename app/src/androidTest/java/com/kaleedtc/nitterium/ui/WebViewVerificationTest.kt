@@ -23,6 +23,7 @@ import com.kaleedtc.nitterium.ui.common.NitterWebView
 import java.io.ByteArrayInputStream
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -50,6 +51,90 @@ class WebViewVerificationTest {
     @Test fun profileVerificationCanCompleteAfterHttp418() = verifyChallenge(418, "/alice")
     @Test fun groupVerificationCanCompleteAfterHttp403() = verifyChallenge(403, "/alice,bob")
     @Test fun serviceUnavailableVerificationCanComplete() = verifyChallenge(503, "/carol")
+
+    @Test fun searchConfirmationCanRenderAndSubmitWithSiteHeaderHidden() {
+        val instance = "https://search-verification.test"
+        val challengeOrigin = "https://challenges.cloudflare.com"
+        val webView = AtomicReference<WebView>()
+        compose.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalFullScreenMode provides remember { mutableStateOf(false) }) {
+                    NitterWebView(
+                        url = "$instance/search?f=tweets&q=test",
+                        selectedInstanceUrl = instance,
+                        isTrueBlack = false,
+                        isSiteHeaderEnabled = false,
+                        isBlockDirectXEnabled = true,
+                        darkTheme = false,
+                        onPageStarted = {},
+                        onPageFinished = { _, _ -> },
+                        onPageError = { code, message -> error("$code $message") },
+                        onWebViewCreated = { view ->
+                            webView.set(view)
+                            val delegate = view.webViewClient
+                            view.webViewClient = object : WebViewClient() {
+                                override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                                    val url = request?.url ?: return null
+                                    val html = when {
+                                        url.toString() == "$challengeOrigin/widget-fixture" ->
+                                            "<script>parent.postMessage('widget-loaded', '$instance');</script>"
+                                        url.host == "search-verification.test" && url.path == "/search" ->
+                                            if (request.method == "POST") "<p id='results'>Search results</p>" else """
+                                                <form id="ordinary-search" action="/search"><input name="q"></form>
+                                                <div class="turnstile-panel">
+                                                  <h1>Confirm this search</h1>
+                                                  <form method="post" action="/search">
+                                                    <input type="hidden" name="q" value="test">
+                                                    <div class="cf-turnstile"></div>
+                                                    <button id="continue" type="submit">Continue</button>
+                                                  </form>
+                                                </div>
+                                                <script>
+                                                  addEventListener('message', event => {
+                                                    if (event.origin === '$challengeOrigin' && event.data === 'widget-loaded') {
+                                                      document.body.dataset.widgetLoaded = 'true';
+                                                    }
+                                                  });
+                                                  const frame = document.createElement('iframe');
+                                                  frame.src = '$challengeOrigin/widget-fixture';
+                                                  document.querySelector('.cf-turnstile').append(frame);
+                                                </script>
+                                            """.trimIndent()
+                                        else -> return delegate.shouldInterceptRequest(view, request)
+                                    }
+                                    val status = if (url.queryParameterNames.contains("q")) 403 else 200
+                                    return WebResourceResponse("text/html", "UTF-8", status, "Fixture", emptyMap(),
+                                        ByteArrayInputStream("<!doctype html><body>$html</body>".toByteArray()))
+                                }
+
+                                override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) = delegate.onPageStarted(view, url, favicon)
+                                override fun onPageFinished(view: WebView?, url: String?) = delegate.onPageFinished(view, url)
+                                override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?) = delegate.shouldOverrideUrlLoading(view, request)
+                            }
+                        }
+                    )
+                }
+            }
+        }
+
+        fun awaitJs(expression: String) {
+            val result = AtomicBoolean(false)
+            compose.waitUntil(15_000) {
+                compose.runOnUiThread {
+                    webView.get()?.evaluateJavascript("Boolean($expression)") { result.set(it == "true") }
+                }
+                result.get()
+            }
+        }
+
+        awaitJs("document.getElementById('header-override') && !document.getElementById('ordinary-search').getClientRects().length")
+        awaitJs("document.getElementById('continue')?.getClientRects().length")
+        awaitJs("document.body.dataset.widgetLoaded === 'true'")
+        compose.runOnUiThread {
+            webView.get().evaluateJavascript("document.getElementById('continue').click()", null)
+        }
+        awaitJs("document.getElementById('results')")
+    }
 
     @Test fun tokenExhaustionOffersSwitchInstanceAndRetry() = verifyUnavailablePage(
         "<div class='error-panel'>Instance has no auth tokens, or is fully rate limited.<br>Use another instance or try again later.</div>",
