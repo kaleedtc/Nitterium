@@ -300,7 +300,9 @@ fun NitterWebView(
         var css = if (isProfile) {
             "nav, .site-header, .header, .search-header"
         } else {
-            "nav, .site-header, .header, .search-header, .timeline-header, .search-bar, form[action*=\"search\"], .search-field, .search-panel"
+            // Search verification submits a POST to /search from its own form.
+            "nav, .site-header, .header, .search-header, .timeline-header, .search-bar, " +
+                "form[action*=\"search\"]:not([method=\"post\" i]), .search-field, .search-panel"
         }
         
         if (isActuallyFeedRoot) {
