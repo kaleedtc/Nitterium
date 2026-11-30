@@ -1,1 +1,1 @@
-Client for Nitter & Teapot with local subscriptions, no Twitter/X account needed.
+Client for Nitter & Teapot with local subscriptions, no Twitter/X account needed
