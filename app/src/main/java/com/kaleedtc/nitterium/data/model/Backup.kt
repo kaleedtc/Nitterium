@@ -12,7 +12,7 @@ enum class BackupScope { SUBSCRIPTIONS, SUBSCRIPTIONS_AND_GROUPS, SETTINGS, EVER
 
 @Serializable
 data class AppSettingsBackup(
-    val instanceUrl: String = "https://xitter.cf",
+    val instanceUrl: String = "https://shitter.privacy2026.st",
     val dynamicColor: Boolean = true,
     val darkTheme: Boolean? = null,
     val trueBlack: Boolean = false,

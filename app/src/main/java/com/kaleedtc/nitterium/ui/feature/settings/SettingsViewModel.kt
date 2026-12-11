@@ -159,7 +159,7 @@ class SettingsViewModel(
                     preferencesRepository.removeCustomInstance(event.url)
                     // If the current URL is removed, fall back to the default instance.
                     if (state.value.instanceUrl == event.url) {
-                        preferencesRepository.setInstanceUrl("https://xitter.cf")
+                        preferencesRepository.setInstanceUrl("https://shitter.privacy2026.st")
                     }
                 }
             }

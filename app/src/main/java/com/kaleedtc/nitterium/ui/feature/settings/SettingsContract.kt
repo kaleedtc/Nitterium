@@ -10,7 +10,7 @@ data class SettingsState(
     val frontendMode: FrontendType = FrontendType.AUTO,
     val frontend: FrontendType = FrontendType.NITTER,
     val isLoading: Boolean = true,
-    val instanceUrl: String = "https://xitter.cf",
+    val instanceUrl: String = "https://shitter.privacy2026.st",
     val isDynamicColor: Boolean = true,
     val isTrueBlack: Boolean = false,
     val isSiteHeaderEnabled: Boolean = false,

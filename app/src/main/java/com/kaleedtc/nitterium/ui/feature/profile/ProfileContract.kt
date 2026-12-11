@@ -24,7 +24,7 @@ sealed interface ProfileEvent {
 data class ProfileState(
     val username: String = "",
     val currentUrl: String = "",
-    val selectedInstanceUrl: String = "https://xitter.cf",
+    val selectedInstanceUrl: String = "https://shitter.privacy2026.st",
     val displayedPageUrl: String? = null,
     val frontend: FrontendType = FrontendType.NITTER,
     val avatarUrl: String? = null,
