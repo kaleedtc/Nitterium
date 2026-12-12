@@ -154,17 +154,19 @@
     <string name="developer_github_url" translatable="false">https://github.com/kaleedtc</string>
     <string name="donate_url" translatable="false">https://github.com/kaleedtc/Nitterium#donate</string>
 
-    <string name="shitter_thepixora_url" translatable="false">https://shitter.privacy2026.st</string>
-    <string name="nohup_cz_url" translatable="false">https://nohup.cz</string>
-    <string name="nitter_click_url" translatable="false">https://nitter.click</string>
+    <string name="shitter_privacy2026_url" translatable="false">https://shitter.privacy2026.st</string>
     <string name="shitter_netbub_url" translatable="false">https://nitter.netbub.com</string>
+    <string name="r4fo_url" translatable="false">https://nitter.r4fo.com</string>
+    <string name="ruf_url" translatable="false">https://ruf.st</string>
+    <string name="privacyredirect_url" translatable="false">https://nitter.privacyredirect.com</string>
     <string name="nitter_net_url" translatable="false">https://nitter.net</string>
 
     <string-array name="default_instance_urls" translatable="false">
-        <item>@string/shitter_thepixora_url</item>
-        <item>@string/nohup_cz_url</item>
-        <item>@string/nitter_click_url</item>
+        <item>@string/shitter_privacy2026_url</item>
         <item>@string/shitter_netbub_url</item>
+        <item>@string/r4fo_url</item>
+        <item>@string/ruf_url</item>
+        <item>@string/privacyredirect_url</item>
         <item>@string/nitter_net_url</item>
     </string-array>
 
