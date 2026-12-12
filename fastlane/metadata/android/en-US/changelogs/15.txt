@@ -1,0 +1,5 @@
+- Changed the default instance from xitter.cf to shitter.privacy2026.st.
+- Added nitter.r4fo.com, ruf.st, and nitter.privacyredirect.com to the built-in list.
+- Removed xitter.cf, shitter.thepixora.com, nohup.cz, and nitter.click from the built-in list.
+- Note: You can still add another instance manually in Settings.
+- General performance and stability improvements.
