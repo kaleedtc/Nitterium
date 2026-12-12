@@ -1,10 +1,10 @@
 <resources>
     <string name="whats_new_title">What’s new</string>
-    <string name="whats_new_intro">This update fixes search confirmation on nitter.cf and refreshes the built-in instance list.</string>
-    <string name="whats_new_search_title">Search confirmation</string>
-    <string name="whats_new_search_summary">When nitter.cf asks you to confirm a search, the Turnstile checkbox and Continue button can now appear.</string>
+    <string name="whats_new_intro">This update refreshes your instance choices and includes performance and stability improvements.</string>
+    <string name="whats_new_search_title">New default instance</string>
+    <string name="whats_new_search_summary">The default instance has changed from xitter.cf to shitter.privacy2026.st. You can still add an instance manually in Settings.</string>
     <string name="whats_new_instances_title">Built-in instances</string>
-    <string name="whats_new_instances_summary">New instances added to built-in instance list.</string>
+    <string name="whats_new_instances_summary">You can now choose nitter.r4fo.com, ruf.st, or nitter.privacyredirect.com. Removed xitter.cf, shitter.thepixora.com, nohup.cz, and nitter.click from the built-in list.</string>
     <string name="whats_new_support_title">Enjoying Nitterium?</string>
     <string name="whats_new_support_summary">If you find the app useful, please consider supporting its development through the donation section.</string>
     <string name="whats_new_donate">Donation options</string>
