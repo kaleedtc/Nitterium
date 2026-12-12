@@ -29,6 +29,7 @@ To support its native features, Nitterium reads parts of the pages you open, suc
 
 > [!Important]
 > - Nitterium depends on independently operated Nitter and Teapot instances. Availability, supported features, and feed limits vary between instances. If one stops working or becomes rate limited, try another
+> - Nitterium itself adds no ads or trackers. The instance you choose controls
 > - Subscriptions and groups are stored on your device. Browsing requests go to the instance you choose, and some media may load directly from X depending on your settings
 
 ---
