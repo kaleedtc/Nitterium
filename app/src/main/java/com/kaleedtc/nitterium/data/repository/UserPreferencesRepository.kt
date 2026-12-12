@@ -65,7 +65,7 @@ class UserPreferencesRepository(
 
     val instanceUrl: Flow<String> = store.data
         .map { preferences ->
-            preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf"
+            preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st"
         }.distinctUntilChanged()
 
     private fun frontendKey(url: String, detected: Boolean = false) = stringPreferencesKey(
@@ -73,12 +73,12 @@ class UserPreferencesRepository(
     )
 
     val frontendMode: Flow<FrontendType> = store.data.map { preferences ->
-        val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf"
+        val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st"
         runCatching { FrontendType.valueOf(preferences[frontendKey(url)] ?: "AUTO") }.getOrDefault(FrontendType.AUTO)
     }
 
     val frontend: Flow<FrontendType> = store.data.map { preferences ->
-        val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf"
+        val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st"
         val mode = preferences[frontendKey(url)] ?: "AUTO"
         val type = if (mode == "AUTO") preferences[frontendKey(url, true)] ?: "NITTER" else mode
         runCatching { FrontendType.valueOf(type) }.getOrDefault(FrontendType.NITTER)
@@ -86,14 +86,14 @@ class UserPreferencesRepository(
 
     suspend fun setFrontend(type: FrontendType) {
         store.edit { preferences ->
-            val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf"
+            val url = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st"
             preferences[frontendKey(url)] = type.name
         }
     }
 
     suspend fun recordDetectedFrontend(url: String, type: FrontendType) {
         store.edit { preferences ->
-            val selected = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf"
+            val selected = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st"
             if (com.kaleedtc.nitterium.data.frontend.FrontendAdapter.sameOrigin(selected, url)) {
                 val key = frontendKey(selected, true)
                 if (preferences[key] != type.name) preferences[key] = type.name
@@ -223,7 +223,7 @@ class UserPreferencesRepository(
             else runCatching { key.name.removePrefix(prefix) to FrontendType.valueOf(value as String) }.getOrNull()
         }.toMap()
         return AppSettingsBackup(
-            instanceUrl = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://xitter.cf",
+            instanceUrl = preferences[PreferencesKeys.INSTANCE_URL] ?: "https://shitter.privacy2026.st",
             dynamicColor = preferences[PreferencesKeys.DYNAMIC_COLOR] ?: true,
             darkTheme = preferences[PreferencesKeys.DARK_THEME],
             trueBlack = preferences[PreferencesKeys.TRUE_BLACK] ?: false,

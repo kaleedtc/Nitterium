@@ -4,7 +4,7 @@ import com.kaleedtc.nitterium.data.frontend.FrontendType
 
 data class SearchState(
     val currentUrl: String = "",
-    val selectedInstanceUrl: String = "https://xitter.cf",
+    val selectedInstanceUrl: String = "https://shitter.privacy2026.st",
     val frontend: FrontendType = FrontendType.NITTER,
     val searchQuery: String = "",
     val isSearchBarActive: Boolean = false,

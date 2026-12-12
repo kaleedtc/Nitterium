@@ -94,13 +94,13 @@ class InstanceSettingsCookiesTest {
     @Test fun newOptionsRoundTripAndOldBackupsLeaveNewCookiesUntouched() {
         val options = InstanceSettingsCookies.read("stickyProfile=off; squareAvatars=on; mp4Playback=off; hlsPlayback=on", FrontendType.TEAPOT)
         val backup = NitteriumBackup(settings = AppSettingsBackup(instanceOptions = mapOf(
-            "https://xitter.cf" to InstanceOptionsBackup(FrontendType.TEAPOT, options)
+            "https://shitter.privacy2026.st" to InstanceOptionsBackup(FrontendType.TEAPOT, options)
         )))
-        assertEquals(backup, BackupCodec.decode(BackupCodec.encode(backup, BackupScope.SETTINGS), "https://xitter.cf"))
+        assertEquals(backup, BackupCodec.decode(BackupCodec.encode(backup, BackupScope.SETTINGS), "https://shitter.privacy2026.st"))
         val legacy = BackupCodec.decode("""{
             "format":"nitterium-backup","version":1,"settings":{
-              "instanceOptions":{"https://xitter.cf":{"frontend":"TEAPOT","options":{"hlsPlayback":false}}}
-            }}""", "https://xitter.cf").settings!!.instanceOptions.getValue("https://xitter.cf").options
+              "instanceOptions":{"https://shitter.privacy2026.st":{"frontend":"TEAPOT","options":{"hlsPlayback":false}}}
+            }}""", "https://shitter.privacy2026.st").settings!!.instanceOptions.getValue("https://shitter.privacy2026.st").options
         val cookies = InstanceSettingsCookies.values(legacy, FrontendType.TEAPOT)
         assertEquals(false, cookies["mp4Playback"])
         assertEquals(false, cookies["proxyMedia"])

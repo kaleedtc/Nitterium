@@ -6,7 +6,7 @@ data class FeedState(
     val frontend: FrontendType = FrontendType.NITTER,
     val currentUrl: String = "",
     val displayedPageUrl: String? = null,
-    val selectedInstanceUrl: String = "https://xitter.cf",
+    val selectedInstanceUrl: String = "https://shitter.privacy2026.st",
     val groupId: String? = null,
     val groupName: String? = null,
     val isLoading: Boolean = false,

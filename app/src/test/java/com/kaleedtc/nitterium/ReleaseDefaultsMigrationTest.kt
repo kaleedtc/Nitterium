@@ -87,7 +87,7 @@ class ReleaseDefaultsMigrationTest {
     @Test fun retiredResetIsNotRearmedAndDoesNotGuessPreviouslyLostChoices() = runBlocking {
         val migration = ReleaseDefaultsMigration()
         val old = androidx.datastore.preferences.core.mutablePreferencesOf(
-            androidx.datastore.preferences.core.stringPreferencesKey("instance_url") to "https://xitter.cf",
+            androidx.datastore.preferences.core.stringPreferencesKey("instance_url") to "https://shitter.privacy2026.st",
             androidx.datastore.preferences.core.booleanPreferencesKey("block_direct_x") to false
         )
         assertTrue(migration.shouldMigrate(old))
