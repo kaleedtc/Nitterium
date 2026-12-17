@@ -428,6 +428,8 @@ fun NitterWebView(
                     window.nitterImageListenerAttached = true;
                 }
 
+                ${openPostFromTextScript()}
+
                 if (!window.nitterContextMenuListenerAttached) {
                     document.addEventListener('contextmenu', function(e) {
                         var target = e.target;
