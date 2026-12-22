@@ -157,7 +157,7 @@
     <string name="shitter_thepixora_url" translatable="false">https://shitter.privacy2026.st</string>
     <string name="shitter_netbub_url" translatable="false">https://nitter.netbub.com</string>
     <string name="nitter_catsarch_url" translatable="false">https://nitter.catsarch.com</string>
-    <string name="nitter_mizuki_url" translatable="false">https://nitter.mizuki.st</string>
+    <string name="ruf_st_url" translatable="false">https://ruf.st</string>
     <string name="nitter_r4fo_url" translatable="false">https://nitter.r4fo.com</string>
     <string name="nitter_tiekoetter_url" translatable="false">https://nitter.tiekoetter.is</string>
     <string name="xnologin_com_url" translatable="false">https://xnologin.com</string>
@@ -172,7 +172,7 @@
         <item>@string/shitter_thepixora_url</item>
         <item>@string/shitter_netbub_url</item>
         <item>@string/nitter_catsarch_url</item>
-        <item>@string/nitter_mizuki_url</item>
+        <item>@string/ruf_st_url</item>
         <item>@string/nitter_r4fo_url</item>
         <item>@string/nitter_tiekoetter_url</item>
         <item>@string/xnologin_com_url</item>
